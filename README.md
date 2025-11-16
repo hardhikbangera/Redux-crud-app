@@ -1,16 +1,136 @@
-# React + Vite
+# 📘 Redux Toolkit CRUD App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean and simple **CRUD (Create, Read, Update, Delete)** application built using **React**, **Redux Toolkit**, and **Async Thunks**.
+It interacts with the JSONPlaceholder API to demonstrate API-driven global state management.
 
-Currently, two official plugins are available:
+This project is ideal for beginners learning:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* Redux Toolkit slices
+* `createAsyncThunk` for async API calls
+* Global state storage
+* CRUD operations
+* Clean project structure following best practices
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Features
 
-## Expanding the ESLint configuration
+✔ Fetch posts
+✔ Add new post
+✔ Update a post
+✔ Delete a post
+✔ Global state via Redux Toolkit
+✔ Async API calls using Axios
+✔ Loading + error handling
+✔ Clean UI with structured layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 📂 Project Structure
+
+```
+src/
+│── App.jsx
+│── App.css
+│── index.css
+│── main.jsx
+│
+├── assets/
+│
+└── store/
+   │── store.js        # Redux store setup
+   └── todoSlice.js    # Redux slice + thunks (CRUD logic)
+```
+
+---
+
+## 🛠 Technologies Used
+
+| Technology           | Description                   |
+| -------------------- | ----------------------------- |
+| **React**            | UI components                 |
+| **Redux Toolkit**    | Modern Redux state management |
+| **createSlice**      | Generates reducers + actions  |
+| **createAsyncThunk** | Async API logic               |
+| **Axios**            | API calls                     |
+| **Vite**             | Fast project bundler          |
+
+---
+
+## 📦 Installation & Setup
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/hardhikbangera/Redux-crud-app.git
+cd Redux-crud-app
+```
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Start the development server
+
+```bash
+npm run dev
+```
+
+---
+
+## 🔥 Redux Toolkit Overview
+
+### 📌 Async Thunk Example
+
+```js
+export const getApi = createAsyncThunk(
+  "posts/getApi",
+  async () => {
+    const res = await axios.get(API);
+    return res.data.slice(1, 10);
+  }
+);
+```
+
+### 📌 Slice Structure
+
+```js
+const todoSlice = createSlice({
+  name: "posts",
+  initialState: { posts: [], loading: false, error: null },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(getApi.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(getApi.fulfilled, (state, action) => {
+        state.loading = false;
+        state.posts = action.payload;
+      });
+  },
+});
+```
+
+### 📌 Dispatching actions in components
+
+```js
+const dispatch = useDispatch();
+
+useEffect(() => {
+  dispatch(getApi());
+}, []);
+```
+
+---
+## 📈 Future Improvements
+
+You can extend this project by adding:
+
+* Editable update modal
+* Pagination or infinite scroll
+* Notifications (toast)
+* RTK Query version
+* Authentication flow
