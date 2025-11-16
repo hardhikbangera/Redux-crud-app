@@ -1,0 +1,80 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+div {
+  background: white;
+  padding: 30px;
+  width: 500px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  width: 75%;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 5px;
+}
+
+/* Main Add Button */
+button:first-of-type {
+  background: #007bff;
+  color: white;
+}
+
+/* Update button */
+button:nth-of-type(1n + 2) {
+  background: #ffa500;
+  color: white;
+}
+
+/* Delete button */
+button:nth-of-type(1n + 3) {
+  background: #dc3545;
+  color: white;
+}
+
+ul {
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  list-style: none;
+  background: #fafafa;
+  margin-bottom: 15px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0px 1px 4px rgba(0,0,0,0.1);
+
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+}
+
+
+li button {
+  margin-left: 8px;
+}
