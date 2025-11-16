@@ -63,7 +63,6 @@ src/
 
 ```bash
 git clone https://github.com/hardhikbangera/Redux-crud-app.git
-cd Redux-crud-app
 ```
 
 ### 2️⃣ Install dependencies
